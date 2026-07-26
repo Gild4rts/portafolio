@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portafolio | Francisco De La Guarda - Ingeniero de Software</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-color: #f8fafc;
+            --text-muted: #94a3b8;
+            --accent-color: #2563eb;
+            --accent-hover: #3b82f6;
+            --tag-bg: #334155;
+            --border-color: #334155;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        /* Encabezado */
+        header {
+            padding: 40px 0 20px;
+            border-bottom: 1px solid var(--border-color);
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-size: 2.2rem;
+            color: var(--text-color);
+            margin-bottom: 8px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--accent-color);
+            font-weight: 600;
+            margin-bottom: 16px;
+        }
+
+        .bio {
+            color: var(--text-muted);
+            font-size: 1rem;
+            max-width: 750px;
+            margin-bottom: 20px;
+        }
+
+        .social-links a {
+            color: var(--text-color);
+            font-size: 1.3rem;
+            margin-right: 18px;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Secciones */
+        section {
+            margin-bottom: 50px;
+        }
+
+        h2 {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 10px;
+            color: var(--text-color);
+        }
+
+        /* Cards de Proyectos */
+        .project-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 24px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+            margin-bottom: 24px;
+        }
+
+        .project-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+            color: var(--text-color);
+        }
+
+        .project-desc {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 16px;
+        }
+
+        .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            background-color: var(--tag-bg);
+            color: #e2e8f0;
+            padding: 4px 10px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .project-features {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+
+        .project-features li {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            margin-bottom: 6px;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .project-features li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: var(--accent-color);
+            font-weight: bold;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: #fff;
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: background 0.3s;
+        }
+
+        .btn:hover {
+            background-color: var(--accent-hover);
+        }
+
+        /* Grilla de Certificaciones y Educación */
+        .grid-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .info-card {
+            background-color: var(--card-bg);
+            padding: 18px;
+            border-radius: 6px;
+            border: 1px solid var(--border-color);
+        }
+
+        .info-title {
+            font-weight: 700;
+            font-size: 1rem;
+            margin-bottom: 4px;
+            color: var(--text-color);
+        }
+
+        .info-sub {
+            color: var(--accent-color);
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .info-date {
+            color: var(--text-muted);
+            font-size: 0.8rem;
+            margin-top: 2px;
+        }
+
+        .info-desc {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin-top: 8px;
+        }
+
+        /* Responsive */
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+            .project-card {
+                padding: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Encabezado / Perfil -->
+    <header>
+        <h1>Francisco De La Guarda</h1>
+        <div class="subtitle">Ingeniero en Computación e Informática</div>
+        <p class="bio">Especializado en desarrollo web Backend, arquitectura de bases de datos relacionales y desarrollo de software con Python y JavaScript. Enfocado en construir soluciones robustas, seguras y bien estructuradas.</p>
+        <div class="social-links">
+            <a href="mailto:franciscodelaguarda@hotmail.com" title="Correo Electrónico"><i class="fas fa-envelope"></i></a>
+            <a href="https://github.com/Gild4rts" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://linkedin.com/in/francisco-de-la-guarda-sánchez-57898b240/" target="_blank" title="LinkedIn"><i class="fab fa-linkedin"></i></a>
+        </div>
+    </header>
+
+    <!-- Sección de Proyectos Destacados -->
+    <section>
+        <h2>Proyectos Destacados</h2>
+        
+        <!-- Proyecto 1: Citas Dentales -->
+        <div class="project-card">
+            <div class="project-title">Sistema de Gestión de Citas Médicas / Dentales</div>
+            <p class="project-desc">Aplicación web completa para la administración y agendamiento de consultas dentales, diseñada con un enfoque en seguridad y control de accesos multifuncional.</p>
+            
+            <div class="tags">
+                <span class="tag">JavaScript (ES6+)</span>
+                <span class="tag">Node.js</span>
+                <span class="tag">Express.js</span>
+                <span class="tag">PostgreSQL</span>
+                <span class="tag">SQL Injection Protection</span>
+                <span class="tag">RBAC Auth</span>
+            </div>
+
+            <ul class="project-features">
+                <li><strong>Autenticación Segura:</strong> Módulo de login protegido contra ataques de inyección SQL mediante consultas parametrizadas y sanitización de datos.</li>
+                <li><strong>Control de Acceso por Roles:</strong> Flujos de trabajo diferenciados para Médicos, Secretarias y Pacientes.</li>
+                <li><strong>Gestión de Citas:</strong> Agendamiento interactivo con validación de disponibilidad de fecha y hora en tiempo real.</li>
+                <li><strong>Base de Datos Relacional:</strong> Esquema optimizado en PostgreSQL para la integridad de datos del paciente y la agenda.</li>
+            </ul>
+
+            <a href="https://github.com/Gild4rts/clinica_dental" target="_blank" class="btn"><i class="fab fa-github"></i> Ver Código en GitHub</a>
+        </div>
+
+        <!-- Proyecto 2: Analizador de Líquenes -->
+        <div class="project-card">
+            <div class="project-title">Analizador de Líquenes en Python</div>
+            <p class="project-desc">Herramienta en Python orientada al procesamiento, medición y análisis computacional de muestras de líquenes para automatizar la extracción de métricas biológicas.</p>
+            
+            <div class="tags">
+                <span class="tag">Python 3.x</span>
+                <span class="tag">Procesamiento de Datos</span>
+                <span class="tag">Análisis Algorítmico</span>
+                <span class="tag">Scripts Modulares</span>
+            </div>
+
+            <ul class="project-features">
+                <li><strong>Procesamiento de Muestras:</strong> Algoritmos diseñados para la segmentación y filtrado de características en imágenes o datos.</li>
+                <li><strong>Automatización:</strong> Optimización de tiempos de inspección manual mediante ejecución de scripts por lotes.</li>
+                <li><strong>Diseño Modular:</strong> Estructura limpia y mantenible aplicando buenas prácticas en Python.</li>
+            </ul>
+
+            <a href="https://github.com/Gild4rts/analizador-liquenes" target="_blank" class="btn"><i class="fab fa-github"></i> Ver Código en GitHub</a>
+        </div>
+    </section>
+
+    <!-- Sección de Certificaciones -->
+    <section>
+        <h2>Certificaciones y Especializaciones</h2>
+        <div class="grid-container">
+            <div class="info-card">
+                <div class="info-title">Certificado Profesional: Google AI Essentials</div>
+                <div class="info-sub">Google – Coursera</div>
+                <div class="info-date">Julio 2026</div>
+                <div class="info-desc">Especialización en fundamentos de IA, ingeniería de prompts, productividad con herramientas de IA y uso ético/responsable de la tecnología.</div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-title">Fundamentos de Seguridad en Plataformas Computacionales</div>
+                <div class="info-sub">Curso de Especialización</div>
+                <div class="info-date">2026</div>
+                <div class="info-desc">Principios de seguridad informática, protección de infraestructura computacional y mitigación de vulnerabilidades.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección de Educación -->
+    <section>
+        <h2>Educación</h2>
+        <div class="grid-container">
+            <div class="info-card">
+                <div class="info-title">Ingeniería en Computación e Informática</div>
+                <div class="info-sub">Instituto Profesional La Araucana</div>
+                <div class="info-desc">Título Profesional de Nivel Superior 2017.</div>
+            </div>
+
+            <div class="info-card">
+                <div class="info-title">Técnico en Electrónica</div>
+                <div class="info-sub">Liceo Industrial Osorno</div>
+                <div class="info-desc">Enseñanza Media Técnico Profesional (2007 – 2010).</div>
+            </div>
+        </div>
+    </section>
+</div>
+
+</body>
+</html>
